@@ -8,7 +8,7 @@ import { setData, setLoadError, getViewport,
          getSelectedSystem,
          setStarships, setPositionedShips,
          getPositionedShips,
-         setSelectedShipId }                 from './state.js';
+         setSelectedShipId, setZoom, setOffset } from './state.js';
 import { drawGrid }                           from './grid.js';
 import { initMarkerGroups, drawMarkers }      from './markers.js';
 import { initShipGroup, loadShipPositions,
@@ -18,6 +18,7 @@ import { initControls }                       from './controls.js';
 import { showLoading, hideLoading, showError,
          showInfoPanel, hideInfoPanel,
          initLegend, renderLegend }           from './ui.js';
+import { BASE_PX_PER_LY }                     from './config.js';
 
 // ── DOM refs ─────────────────────────────────────────────────────────────────
 const canvas    = document.getElementById('grid-canvas');
@@ -60,6 +61,18 @@ function redraw() {
   }
 }
 
+// ── Center viewport on a system ───────────────────────────────────────────────
+function centerOn(system, zoom = 2) {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  const pxPerLy = BASE_PX_PER_LY * zoom;
+  setZoom(zoom);
+  setOffset(
+    w / 2 - system.gx * pxPerLy,
+    h / 2 - system.gy * pxPerLy,
+  );
+}
+
 // ── Info panel helpers ────────────────────────────────────────────────────────
 
 function systemRows(sys) {
@@ -84,9 +97,9 @@ function shipRows(ship) {
     { label: 'Serial',   value: ship.serial    },
     { label: 'Class',    value: ship.shipClass  },
     { label: 'Faction',  value: ship.faction    },
+    { label: 'Contact',  value: ship.contact    },
     { label: 'Position', value: position        },
     { label: 'Info',     value: ship.infoUrl    },
-    { label: 'Contact',  value: ship.contact    },
   ];
 }
 
@@ -94,7 +107,7 @@ function shipRows(ship) {
 
 function onSystemClick(id) {
   setSelectedId(id);
-  setSelectedShipId(null); // deselect any ship
+  setSelectedShipId(null);
   if (id) {
     const sys = getSelectedSystem();
     if (!sys) return;
@@ -111,7 +124,7 @@ function onSystemClick(id) {
 
 function onShipClick(ship) {
   setSelectedShipId(ship ? ship.id : null);
-  setSelectedId(null); // deselect any system
+  setSelectedId(null);
   if (ship) {
     showInfoPanel(ship.name, shipRows(ship), () => {
       setSelectedShipId(null);
@@ -142,10 +155,13 @@ async function init() {
       loadData(),
       new Promise(resolve => setTimeout(resolve, MIN_LOADING_MS)),
     ]);
-    console.log(data);
 
     setData(data);
     setStarships(data.starships);
+
+    // Center on DS13 on first load
+    const ds13 = data.systems.find(s => s.name === 'Deep Space 13');
+    if (ds13) centerOn(ds13, 2);
 
     const positioned = await loadShipPositions();
     setPositionedShips(positioned);
