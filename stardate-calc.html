@@ -203,7 +203,7 @@
 	{
 		var Lang = document.Eingabe.Sprache.value;
 		var Jahr = Number(document.Eingabe.Jahr.options[document.Eingabe.Jahr.options.selectedIndex].value);
-		Jahr += 399;
+		Jahr += 400;
 		var monat1 = document.Eingabe.Monat.options[document.Eingabe.Monat.options.selectedIndex].value;
 		Monat = Number(monat1) + 1;
 		var Tag = Number(document.Eingabe.Tag.options[document.Eingabe.Tag.options.selectedIndex].value);
@@ -433,7 +433,7 @@
 
 <h1 style="font-family: 'Fjalla One'; font-size: 24px; color: #dd9323; font-weight: normal;">STARDATE CALCULATOR</h1>
 <p style="font-size: 10px; line-height:1.5;">The code for the following tools was created by <a target="_parent" href="http://www.hillschmidt.de/gbr/sternenzeit.htm">Andreas Schmidt</a>. The internal math provided by Andreas Schmidt <i>does</i> account for leap years.<br />
-The version below has been modified for use by the 38th Fleet 'Argo' to reflect the in-game time for Star Trek Online with a +399 year boost to reflect the 2010 release with in-game year of 2409, and for clarity and formatting.</p>
+The version below has been modified for use by the 38th Fleet 'Argo' to reflect the in-game time for Star Trek Online with a +400 year boost, and for clarity and formatting.</p>
 
 <hr />
 
@@ -672,7 +672,7 @@ The version below has been modified for use by the 38th Fleet 'Argo' to reflect 
 				//<![CDATA[
 				<!--
 				var heute = new Date();
-				var j = heute.getFullYear() + 399;
+				var j = heute.getFullYear() + 400;
 				for(var i = 0; i <= 4000; i++)
 				{
 					if (i == j) { document.write("<option value=" + i + " selected>" + i + "</option>"); }
