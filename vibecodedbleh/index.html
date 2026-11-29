@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Formatter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Ubuntu+Mono:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Dossier formatter</h1>
+  <p>Paste a character profile in plain text and get the forum dossier markup back. Labels can be followed by a space, a tab or a colon, or put the value on the next line.</p>
+</header>
+
+<main class="band grid">
+  <section>
+    <h2>Raw profile <span class="sp"></span><button type="button" id="ex">Load example</button><button type="button" id="clr">Clear</button></h2>
+    <div class="row">
+      <div><label for="portrait">Portrait image URL</label><input type="text" id="portrait" placeholder="https://…" spellcheck="false"></div>
+      <div><label for="banner">Banner image URL</label><input type="text" id="banner" spellcheck="false"></div>
+    </div>
+    <div class="row">
+      <div><label for="insignia">Rank insignia URL</label><input type="text" id="insignia" placeholder="Optional, overrides the built-in list" spellcheck="false"></div>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="kg" checked> Convert lbs to kg</label>
+      <label><input type="checkbox" id="border"> Add border to portrait</label>
+    </div>
+    <label for="raw">Profile text</label>
+    <textarea id="raw" spellcheck="false"></textarea>
+    <p class="hint">Recognized headings: Demographics, Biometrics, Biographical Highlights, Registered Family, Career Milestones. Known fields like Species or Height go to the right section even without headings.</p>
+  </section>
+
+  <section class="out">
+    <h2>Dossier markup <span class="sp"></span>
+      <span class="seg" role="group" aria-label="View"><button type="button" id="vMark" aria-pressed="true">Markup</button><button type="button" id="vPrev" aria-pressed="false">Preview</button></span>
+      <button type="button" class="go" id="copy">Copy</button><span class="ok" id="copied" aria-live="polite"></span>
+    </h2>
+    <ul id="warn"></ul>
+    <textarea id="out" readonly spellcheck="false" aria-label="Generated markup"></textarea>
+    <div id="prev" hidden></div>
+    <p class="hint">The preview approximates the forum styling. Images are shown as placeholders here.</p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

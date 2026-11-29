@@ -1,56 +1,144 @@
-/* VOICE work tool: a clerk's intake desk, quiet and exact
-   IDEA a records-office intake form: raw paper in on the left, the filed dossier out on the right
-   PICTURE the generated markup and its live preview, large, beside the paste box
-   COLOUR white ground, black ink, signal red for the one action and warnings; night #0e0e0e
-   TYPE Archivo wide 800 for titles + Archivo; Ubuntu Mono for markup (matches the forum's status font)
-   LAYOUT laptop: two equal columns under a thick rule; phone: title, output, then inputs stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2e2e2e);--panel:light-dark(#f5f5f5,#171717);--red:light-dark(#e4002b,#ff4d6a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-header{border-top:10px solid var(--ink);padding-bottom:0}
-h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-header p{margin:0;color:var(--grey);max-width:62ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;max-width:1400px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
-h2{font-stretch:112%;font-weight:800;font-size:20px;margin:0 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-h2 .sp{flex:1}
-label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
-input[type=text],textarea{width:100%;font:16px/1.45 'Ubuntu Mono',ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px}
-input[type=text]:focus,textarea:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px;border-color:var(--ink)}
-textarea{resize:vertical}
-#raw{min-height:560px}
-#out{min-height:560px;background:var(--panel);font-size:14px;white-space:pre;overflow:auto}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
-@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
-.opts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px}
-.opts label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:15px;min-height:44px;margin:0;cursor:pointer}
-.opts input{width:20px;height:20px;accent-color:var(--red)}
-button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-button:hover{background:var(--panel)}
-button.go{background:var(--red);border-color:var(--red);color:#fff}
-button.go:hover{filter:brightness(1.08)}
-.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
-.seg button{border:0;border-radius:0;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hint{font-size:14px;color:var(--grey);margin:6px 0 0}
-#warn{margin:0 0 14px;padding:0;list-style:none}
-#warn li{border-left:4px solid var(--red);background:var(--panel);padding:8px 12px;margin-bottom:6px;font-size:15px}
-#warn:empty{display:none}
-#prev{border:1.5px solid var(--line);border-radius:4px;padding:20px;min-height:560px;overflow:auto}
-#prev[hidden],#out[hidden]{display:none}
-#prev h1{font-size:32px;font-stretch:100%}
-#prev h2{font-size:22px;margin:26px 0 8px;display:block}
-#prev h3{font-size:17px;margin:22px 0 6px;font-stretch:112%}
-#prev dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0}
-#prev dt{text-transform:uppercase;font-weight:700;font-size:13px;color:var(--grey);padding-top:2px;grid-column:1}
-#prev dd{margin:0;grid-column:2}
-#prev table{border-collapse:collapse;width:100%}
-#prev td{vertical-align:top;padding:0 16px 0 0}
-#prev p{max-width:70ch}
-.ph{display:grid;place-items:center;background:var(--panel);border:1.5px dashed var(--line);color:var(--grey);font-size:13px;text-align:center;padding:6px}
-.ph.banner{height:70px;margin-bottom:10px}
-.ph.portrait{width:130px;height:170px}
-.ok{color:var(--grey);font-size:14px;font-weight:400}
+:root {
+  --bg: #12151c;
+  --panel: #1b2029;
+  --border: #2d3442;
+  --text: #dde3ec;
+  --muted: #8a94a6;
+  --accent: #6fa8ff;
+  --mono: ui-monospace, "Ubuntu Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.app-header h1 { font-size: 16px; margin: 0; letter-spacing: .03em; }
+.header-actions { display: flex; gap: 8px; }
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  body { height: auto; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 12px; color: var(--muted); }
+label.grow { flex: 1; min-height: 0; }
+label.check { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; color: var(--text); }
+.hint { font-weight: 400; font-size: 11.5px; }
+code { font-family: var(--mono); color: var(--text); }
+
+input[type=text], input[type=url], select, textarea {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+input:focus, textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+textarea { resize: vertical; }
+#input { flex: 1; min-height: 300px; resize: none; }
+
+.settings summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.settings .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.settings fieldset {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin: 0;
+  padding: 6px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.settings legend {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--accent);
+  padding: 0 4px;
+}
+.rank-match { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.rank-match img { max-height: 28px; max-width: 120px; }
+select:disabled { opacity: .6; }
+.settings .span-2 { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .settings .grid { grid-template-columns: 1fr; }
+}
+
+button {
+  background: #283040;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover { border-color: var(--accent); }
+
+.tabs { display: flex; gap: 4px; }
+.tab.active { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+.copy { margin-left: auto; }
+
+.tab-pane { display: none; flex: 1; min-height: 300px; }
+.tab-pane.active { display: block; }
+#output { width: 100%; resize: none; }
+
+.status { margin: 0; min-height: 1.2em; font-size: 12px; color: var(--muted); }
+
+/* ---------- Rough preview styling (the forum's own CSS will differ) ---------- */
+#preview {
+  overflow: auto;
+  background: #f4f4f2;
+  color: #222;
+  border-radius: 4px;
+  padding: 16px;
+}
+#preview img { max-width: 100%; }
+#preview .dossier-portrait { max-width: 180px; }
+#preview .add-border { border: 2px solid #999; }
+#preview dl dt { font-weight: 700; margin-top: 6px; }
+#preview dl dd { margin-left: 16px; }
+#preview .dossier-basics dd img { height: 1em; vertical-align: middle; margin-right: 4px; }
+#preview a { color: #2a5db0; }

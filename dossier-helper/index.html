@@ -1,50 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dossier Formatter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Ubuntu+Mono:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier Markup Builder</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="band">
-  <h1>Dossier formatter</h1>
-  <p>Paste a character profile in plain text and get the forum dossier markup back. Labels can be followed by a space, a tab or a colon, or put the value on the next line.</p>
-</header>
-
-<main class="band grid">
-  <section>
-    <h2>Raw profile <span class="sp"></span><button type="button" id="ex">Load example</button><button type="button" id="clr">Clear</button></h2>
-    <div class="row">
-      <div><label for="portrait">Portrait image URL</label><input type="text" id="portrait" placeholder="https://…" spellcheck="false"></div>
-      <div><label for="banner">Banner image URL</label><input type="text" id="banner" spellcheck="false"></div>
+  <header class="app-header">
+    <h1>Dossier Markup Builder</h1>
+    <div class="header-actions">
+      <button type="button" id="btn-sample">Load sample</button>
+      <button type="button" id="btn-clear">Clear</button>
     </div>
-    <div class="row">
-      <div><label for="insignia">Rank insignia URL</label><input type="text" id="insignia" placeholder="Optional, overrides the built-in list" spellcheck="false"></div>
-    </div>
-    <div class="opts">
-      <label><input type="checkbox" id="kg" checked> Convert lbs to kg</label>
-      <label><input type="checkbox" id="border"> Add border to portrait</label>
-    </div>
-    <label for="raw">Profile text</label>
-    <textarea id="raw" spellcheck="false"></textarea>
-    <p class="hint">Recognized headings: Demographics, Biometrics, Biographical Highlights, Registered Family, Career Milestones. Known fields like Species or Height go to the right section even without headings.</p>
-  </section>
+  </header>
 
-  <section class="out">
-    <h2>Dossier markup <span class="sp"></span>
-      <span class="seg" role="group" aria-label="View"><button type="button" id="vMark" aria-pressed="true">Markup</button><button type="button" id="vPrev" aria-pressed="false">Preview</button></span>
-      <button type="button" class="go" id="copy">Copy</button><span class="ok" id="copied" aria-live="polite"></span>
-    </h2>
-    <ul id="warn"></ul>
-    <textarea id="out" readonly spellcheck="false" aria-label="Generated markup"></textarea>
-    <div id="prev" hidden></div>
-    <p class="hint">The preview approximates the forum styling. Images are shown as placeholders here.</p>
-  </section>
-</main>
+  <main class="layout">
+    <!-- INPUT COLUMN -->
+    <section class="panel">
+      <details class="settings" open>
+        <summary>Images &amp; extras</summary>
+        <div class="grid">
+          <fieldset class="span-2">
+            <legend>Banner</legend>
+            <label>Banner image URL
+              <input type="url" id="opt-banner" placeholder="https://i.imgur.com/....png">
+            </label>
+          </fieldset>
 
-<script src="app.js"></script>
+          <fieldset>
+            <legend>Portrait</legend>
+            <label>Portrait image URL
+              <input type="url" id="opt-portrait" placeholder="https://i.imgur.com/....png">
+            </label>
+            <label class="check">
+              <input type="checkbox" id="opt-border">
+              Add border to portrait
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Rank</legend>
+            <label>Faction
+              <select id="opt-faction"></select>
+            </label>
+            <label>Rank <span class="hint">(a Rank line in the text overrides this)</span>
+              <select id="opt-rank"></select>
+            </label>
+            <div class="rank-match">
+              <img id="rank-preview" alt="" hidden>
+              <span id="rank-note" class="hint"></span>
+            </div>
+            <label>Custom insignia URL <span class="hint">(optional, overrides the match)</span>
+              <input type="url" id="opt-rank-img" placeholder="https://...">
+            </label>
+          </fieldset>
+        </div>
+      </details>
+
+      <label class="grow">Plaintext
+        <span class="hint">
+          Labels and values go on alternating lines. Section headings: Demographics, Biometrics, Biographical Highlights, Registered Family, Career Milestones.
+          Links: <code>[text](url)</code> or <code>&lt;a href="url"&gt;text&lt;/a&gt;</code>.
+        </span>
+        <textarea id="input" spellcheck="false" placeholder="Full Name&#10;Sedai, Katriel Eden&#10;Service Number&#10;..."></textarea>
+      </label>
+    </section>
+
+    <!-- OUTPUT COLUMN -->
+    <section class="panel">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="markup">Markup</button>
+        <button type="button" class="tab" data-tab="preview">Preview</button>
+        <button type="button" id="btn-copy" class="copy">Copy markup</button>
+      </div>
+      <textarea id="output" class="tab-pane active" data-pane="markup" readonly spellcheck="false"></textarea>
+      <div id="preview" class="tab-pane" data-pane="preview"></div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="insignia.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
